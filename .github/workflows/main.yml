@@ -48,9 +48,8 @@ jobs:
               cp www/assets/icons/icon-192.png $d/$n.png
             done
           done
-          for f in $RES/drawable*/splash.png; do
-            convert -size $(identify -format %wx%h $f) xc:'#0d2417' \( www/assets/icons/icon-512.png -resize 160x160 \) -gravity center -composite $f
-          done
+          rm $RES/drawable*/splash.png
+          echo '<layer-list xmlns:android="http://schemas.android.com/apk/res/android"><item><color android:color="#0d2417"/></item><item><bitmap android:gravity="center" android:src="@mipmap/ic_launcher"/></item></layer-list>' > $RES/drawable/splash.xml
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
 
       - name: Build APK
